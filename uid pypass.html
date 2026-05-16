@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Free Access</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border -box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background: radial-gradient(circle at center, #3b0000, #120000);
+      overflow:hidden;
+    }
+
+    .container{
+      width:450px;
+      background:rgba(10,10,20,0.95);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:25px;
+      padding:35px;
+      text-align:center;
+      box-shadow:0 0 40px rgba(0,0,0,0.5);
+    }
+
+    h1{
+      color:white;
+      font-size:42px;
+      margin-bottom:10px;
+      font-weight:bold;
+    }
+
+    .subtitle{
+      color:#bfbfbf;
+      font-size:15px;
+      margin-bottom:35px;
+    }
+
+    .label{
+      color:#bdbdbd;
+      font-size:14px;
+      text-align:left;
+      margin-bottom:10px;
+      font-weight:bold;
+    }
+
+    .input-box{
+      display:flex;
+      align-items:center;
+      background:#050816;
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:12px;
+      padding:14px;
+      margin-bottom:25px;
+    }
+
+    .input-box span{
+      color:#9b9b9b;
+      margin-right:10px;
+      font-size:18px;
+    }
+
+    .input-box input{
+      width:100%;
+      background:transparent;
+      border:none;
+      outline:none;
+      color:white;
+      font-size:16px;
+    }
+
+    .input-box input::placeholder{
+      color:#666;
+    }
+
+    .btn{
+      width:100%;
+      padding:16px;
+      border:none;
+      border-radius:15px;
+      background:linear-gradient(90deg, #5f67ff, #8a52ff);
+      color:white;
+      font-size:22px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+      box-shadow:0 0 25px rgba(120, 90, 255, 0.5);
+    }
+
+    .btn:hover{
+      transform:scale(1.02);
+    }
+
+    .status-box{
+      margin-top:25px;
+      background:rgba(95,103,255,0.15);
+      border:1px solid rgba(95,103,255,0.3);
+      padding:18px;
+      border-radius:15px;
+      color:white;
+      display:none;
+      animation:fadeIn 0.4s ease;
+      line-height:1.7;
+    }
+
+    .status-box strong{
+      color:#8a52ff;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(10px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    @media(max-width:600px){
+      .container{
+        width:92%;
+        padding:25px;
+      }
+
+      h1{
+        font-size:32px;
+      }
+
+      .btn{
+        font-size:18px;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <h1>Free Access</h1>
+
+    <div class="subtitle">
+      Enter your UID to get free access for 3 days
+    </div>
+
+    <div class="label">UID NUMBER</div>
+
+    <div class="input-box">
+      <span>🪪</span>
+      <input type="text" id="uid" placeholder="Enter your UID">
+    </div>
+
+    <button class="btn" onclick="activateAccess()">
+      Claim Free Access
+    </button>
+
+    <div class="status-box" id="statusBox"></div>
+
+  </div>
+
+  <script>
+
+    function activateAccess(){
+
+      let uid = document.getElementById('uid').value;
+      let statusBox = document.getElementById('statusBox');
+
+      if(uid.trim() === ''){
+        alert('Please enter UID first');
+        return;
+      }
+
+      let today = new Date();
+      let expire = new Date();
+
+      expire.setDate(today.getDate() + 3);
+
+      let expireDate = expire.toLocaleDateString();
+
+      statusBox.style.display = 'block';
+
+      statusBox.innerHTML = `
+        ✅ UID <strong>${uid}</strong> Activated Successfully<br><br>
+
+        ⏳ Access Valid For <strong>3 Days</strong><br>
+
+        📅 Expiry Date: <strong>${expireDate}</strong>
+      `;
+    }
+
+  </script>
+
+</body>
+</html>
